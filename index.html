@@ -81,6 +81,11 @@
             <p>Scaled, GPS-referenced aerial maps of sites and properties for planning, progress tracking and documentation.</p>
           </article>
           <article class="card">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.4l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg></div>
+            <h3>Hero shots</h3>
+            <p>One standout aerial image of your building, edited with care: distractions removed, the focus on your business. For websites, signage and listings.</p>
+          </article>
+          <article class="card">
             <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg></div>
             <h3>3D site models</h3>
             <p>Textured 3D models of buildings and sites from aerial imagery, viewable from any angle for planning and presentations.</p>
@@ -116,6 +121,24 @@
           <p class="eyebrow">Recent work</p>
           <h2>From the air</h2>
           <p>Two kinds of work: construction and real estate, plus events and activities.</p>
+        </div>
+        <div class="featured">
+          <div class="compare">
+            <img class="compare-before" width="1600" height="1182" src="assets/img/abg-before.jpg" alt="Auto body shop in San Francisco straight from the drone, with a utility pole, a billboard and parked cars in the frame" loading="lazy">
+            <img class="compare-after" width="1600" height="1182" src="assets/img/abg-after.jpg" alt="The same frame after editing: pole, billboard and cars removed, the surroundings in black and white and the shop in colour" loading="lazy">
+            <div class="compare-divider"></div>
+            <div class="compare-handle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div>
+            <span class="compare-label compare-label-before">Before</span>
+            <span class="compare-label compare-label-after">After</span>
+            <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the original photo with the edited version">
+          </div>
+          <div class="featured-text">
+            <p class="eyebrow">Before &amp; after</p>
+            <h3>Hero shots</h3>
+            <p>Auto body shop, San Francisco. The billboard, the utility pole and the parked cars came out, and everything but the shop went to black and white.</p>
+            <p>Most small commercial buildings sit in surroundings that have nothing to do with the business. The building is rarely the problem. What&rsquo;s <em>around</em> it often is.</p>
+            <p class="hint">Drag the handle to compare.</p>
+          </div>
         </div>
         <div class="doors">
           <a class="door" href="construction.html">
@@ -238,6 +261,12 @@
   </footer>
 
   <script>
+    document.querySelectorAll('.compare').forEach(function (c) {
+      var r = c.querySelector('input[type="range"]');
+      if (!r) return;
+      var set = function () { c.style.setProperty('--pos', r.value + '%'); };
+      r.addEventListener('input', set); set();
+    });
     // Mobile menu
     const toggle = document.querySelector('.menu-toggle');
     const links = document.getElementById('nav-links');
